@@ -1,0 +1,3 @@
+Anuj Chandel — Resume
+
+Resume file placeholder. Add an approved PDF resume as public/resume.pdf and update the portfolio footer link when it is ready.
