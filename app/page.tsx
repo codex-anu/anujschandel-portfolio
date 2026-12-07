@@ -10,7 +10,7 @@ const projects = [
 const skills = ["Python", "JavaScript", "TypeScript", "React", "Next.js", "HTML & CSS", "Tailwind CSS", "Git & GitHub", "AI / ML · learning", "Problem solving"];
 
 export default function Home() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   const [loading, setLoading] = useState(true);
   const [menu, setMenu] = useState(false);
   useEffect(() => { const t = window.setTimeout(() => setLoading(false), 850); return () => window.clearTimeout(t); }, []);
