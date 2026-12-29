@@ -26,14 +26,14 @@ export default function Home() {
       <nav className={menu ? "navigation is-open" : "navigation"} aria-label="Main navigation">
         <a href="#work" onClick={() => setMenu(false)}>Selected work <span>01</span></a>
         <a href="#about" onClick={() => setMenu(false)}>About <span>02</span></a>
-        <a href="#contact" onClick={() => setMenu(false)}>Contact <span>03</span></a>
+        <a href="#contact" onClick={() => setMenu(false)}>Contact <span>05</span></a>
       </nav>
       <a className="nav-contact" href="#contact">LET&apos;S TALK <ArrowUpRight size={15}/></a>
     </header>
 
     <section id="home" className="hero" onPointerMove={moveScene} style={{ "--px": pointer.x, "--py": pointer.y } as React.CSSProperties}>
       <div className="hero-grid" aria-hidden="true"/>
-      <div className="hero-kicker"><span className="live-dot"/> PORTFOLIO / 2026 <span className="kicker-right">JAIPUR, INDIA <i>↗</i></span></div>
+      <div className="hero-kicker"><span className="kicker-label"><span className="live-dot"/> PORTFOLIO / 2026</span> <span className="kicker-right">JAIPUR, INDIA <i>↗</i></span></div>
       <div className="hero-content">
         <div className="hero-copy">
           <p className="micro-label">DESIGNING WITH LOGIC. BUILDING WITH CURIOSITY.</p>
