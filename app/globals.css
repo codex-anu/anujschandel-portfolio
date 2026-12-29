@@ -34,3 +34,5 @@
 @media(max-width:600px){.milestones{padding:28px 0 80px}.milestone-grid{grid-template-columns:1fr;padding-top:27px}.milestone-grid article,.milestone-grid article+article{padding:17px 0;border-right:0;border-bottom:1px solid var(--line)}.milestone-grid article:last-child{border-bottom:0}.milestone-grid h3{margin:9px 0 5px}.milestone-grid p{max-width:none}}
 
 .hero-kicker .kicker-label{display:inline-flex;align-items:center}
+
+@media(max-width:600px){.orbit-stage{top:-13%;opacity:.43}.scene-coordinate{display:none}.scene-index{bottom:30%}}
