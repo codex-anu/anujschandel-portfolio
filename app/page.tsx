@@ -1,34 +1,82 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, X } from "lucide-react";
+import { useState } from "react";
 
 const projects = [
-  { number: "01", name: "SRMS", category: "Education", type: "Student Result Management System", description: "A student results manager with a command-line backend and Django web interface for records, search, updates, grade summaries and report export.", color: "mint", mark: "SR", tags: ["Python", "Django"], live: "https://anujschandel.pythonanywhere.com/", repo: "https://github.com/codex-anu/SRMS" },
-  { number: "02", name: "Weather Web App", category: "Web application", type: "Weather dashboard", description: "A Flask weather dashboard with current conditions, a five-day forecast, hourly outlook, air-quality data and an interactive map.", color: "blue", mark: "☼", tags: ["Flask", "Open-Meteo"], live: "https://weatherhub.pythonanywhere.com/", repo: "https://github.com/codex-anu/Weather-Web-App" },
+  { n: "01", name: "SRMS", kind: "EDUCATION · WEB APP", desc: "A student result management system for managing records, searching students, and reviewing grade summaries.", tech: ["Python", "Django"], live: "https://srms-delta.vercel.app", repo: "https://github.com/codex-anu/SRMS", color: "violet", glyph: "S" },
+  { n: "02", name: "Weather Web App", kind: "DATA · WEB APP", desc: "A weather dashboard with current conditions, a five-day forecast, hourly outlook, air-quality data, and an interactive map.", tech: ["Flask", "Open-Meteo"], live: "https://weatherhub.pythonanywhere.com/", repo: "https://github.com/codex-anu/Weather-Web-App", color: "cyan", glyph: "W" },
 ];
-const skills = ["Python", "JavaScript", "TypeScript", "React", "Next.js", "HTML & CSS", "Tailwind CSS", "Git & GitHub", "AI / ML · learning", "Problem solving"];
+
+const skills = ["Python", "JavaScript", "TypeScript", "React", "Next.js", "HTML & CSS", "Tailwind CSS", "Git & GitHub", "AI / ML · learning"];
 
 export default function Home() {
-  const [dark, setDark] = useState(true);
-  const [loading, setLoading] = useState(true);
   const [menu, setMenu] = useState(false);
-  useEffect(() => { const t = window.setTimeout(() => setLoading(false), 850); return () => window.clearTimeout(t); }, []);
-  return <main className={dark ? "site dark" : "site"}>
-    <div className={`preloader ${loading ? "show" : "hide"}`} aria-hidden={!loading}><span className="pre-logo">AC<span>•</span></span><div className="loader-track"><i /></div><small>MADE WITH CURIOSITY</small></div>
-    <header className="nav"><a href="#home" className="wordmark">AC<span>®</span></a><nav className={menu ? "nav-links open" : "nav-links"}><a href="#work" onClick={() => setMenu(false)}>Work</a><a href="#about" onClick={() => setMenu(false)}>About</a><a href="#contact" onClick={() => setMenu(false)}>Contact</a></nav><div className="nav-actions"><button className="theme-toggle" onClick={() => setDark(!dark)} aria-label="Toggle color theme">{dark ? <Sun size={17} /> : <Moon size={17} />}</button><a className="nav-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={15}/></a><button className="menu-toggle" onClick={() => setMenu(!menu)} aria-label="Toggle navigation">{menu ? <X/> : <Menu/>}</button></div></header>
-    <section id="home" className="hero wrap"><div className="hero-top"><span className="eyebrow"><i className="status-dot"/> PORTFOLIO · 2026</span><span className="hero-index">INDEPENDENT DEVELOPER / INDIA</span></div>
-      <div className="hero-title"><div className="hero-name">Anuj<br/><span>Chandel<span className="period">.</span></span></div><div className="hero-side"><div className="portrait-frame"><img src="/anuj-chandel.jpg" alt="Portrait of Anuj Chandel"/><span className="portrait-star">✳</span></div><p>Curious by nature.<br/>Building for what&apos;s next.</p></div></div>
-      <div className="hero-bottom"><div className="hero-role"><span className="role-line"/> ASPIRING AI ENGINEER</div><p className="hero-copy">I&apos;m a developer drawn to the intersection of thoughtful software and artificial intelligence. This is where I share what I&apos;m learning and making.</p><a className="circle-link" href="#work" aria-label="Explore selected work"><ArrowDown size={21}/></a></div>
-      <div className="hero-stamp"><span>SCROLL TO<br/>EXPLORE</span><ArrowDownRight size={17}/></div>
+  const [pointer, setPointer] = useState({ x: 50, y: 50 });
+  const moveScene = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch") return;
+    const box = event.currentTarget.getBoundingClientRect();
+    setPointer({ x: ((event.clientX - box.left) / box.width) * 100, y: ((event.clientY - box.top) / box.height) * 100 });
+  };
+
+  return <main className="portfolio">
+    <header className="topbar">
+      <a className="brand" href="#home" aria-label="Anuj Chandel, home">AC<span>®</span></a>
+      <button className="menu-button" onClick={() => setMenu(!menu)} aria-label={menu ? "Close navigation" : "Open navigation"}>{menu ? <X/> : <Menu/>}</button>
+      <nav className={menu ? "navigation is-open" : "navigation"} aria-label="Main navigation">
+        <a href="#work" onClick={() => setMenu(false)}>Selected work <span>01</span></a>
+        <a href="#about" onClick={() => setMenu(false)}>About <span>02</span></a>
+        <a href="#contact" onClick={() => setMenu(false)}>Contact <span>03</span></a>
+      </nav>
+      <a className="nav-contact" href="#contact">LET&apos;S TALK <ArrowUpRight size={15}/></a>
+    </header>
+
+    <section id="home" className="hero" onPointerMove={moveScene} style={{ "--px": pointer.x + "%", "--py": pointer.y + "%" } as React.CSSProperties}>
+      <div className="hero-grid" aria-hidden="true"/>
+      <div className="hero-kicker"><span className="live-dot"/> PORTFOLIO / 2026 <span className="kicker-right">JAIPUR, INDIA <i>↗</i></span></div>
+      <div className="hero-content">
+        <div className="hero-copy">
+          <p className="micro-label">DESIGNING WITH LOGIC. BUILDING WITH CURIOSITY.</p>
+          <h1>ANUJ<br/><span>CHANDEL<span className="title-dot">.</span></span></h1>
+          <div className="hero-bottomline"><p className="hero-role">ASPIRING AI ENGINEER</p><p className="hero-intro">I build thoughtful software and explore the possibilities of intelligent technology.</p></div>
+          <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <ArrowDownRight size={16}/></a><a className="button button-quiet" href="#contact">Contact me <ArrowUpRight size={16}/></a></div>
+        </div>
+        <div className="orbit-stage" aria-label="Abstract interactive orbital sculpture">
+          <div className="scene-glow"/>
+          <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
+          <div className="planet"><div className="planet-shine"/><div className="planet-cut"/></div>
+          <div className="satellite satellite-one"/><div className="satellite satellite-two"/>
+          <div className="scene-cross cross-one">✳</div><div className="scene-cross cross-two">✳</div>
+          <div className="scene-coordinate">FIG. 01<br/>A STUDY IN<br/>MOTION</div>
+          <div className="scene-index">AI / SOFTWARE / SYSTEMS</div>
+        </div>
+      </div>
+      <div className="hero-foot"><span>SCROLL TO EXPLORE <span className="scroll-line"/></span><span>INDEPENDENT DEVELOPER <i>© 2026</i></span></div>
     </section>
-    <section className="ticker" aria-label="Portfolio themes"><div className="ticker-track">{Array.from({length:2},(_,i)=><span key={i}>SOFTWARE WITH INTENTION <b>✳</b> LEARNING IN PUBLIC <b>✳</b> BUILDING WHAT&apos;S NEXT <b>✳</b> CURIOUS BY DEFAULT <b>✳</b> </span>)}</div></section>
-    <section id="work" className="work wrap"><div className="section-head"><div><span className="eyebrow muted">01 / SELECTED WORK</span><h2>Things I&apos;ve<br/><em>been building.</em></h2></div><p className="section-intro">A couple of projects built to explore practical tools, interfaces and ideas.</p></div>
-      <div className="project-grid">{projects.map(p=><article className="project-card" key={p.number}><a className="project-art" href={p.live} target="_blank" rel="noreferrer" aria-label={`Open ${p.name} live application`}><div className={`art-bg ${p.color}`}><span className="art-orbit orbit-one"/><span className="art-orbit orbit-two"/><span className="art-mark">{p.mark}</span><span className="art-spark">✳</span><span className="art-caption">{p.category.toUpperCase()}</span><span className="art-open"><ArrowUpRight size={19}/></span></div></a><div className="project-meta"><span>{p.number} <span className="meta-dot">·</span> {p.type}</span><span className="project-tags">{p.tags.map(tag=><i key={tag}>{tag}</i>)}</span></div><h3>{p.name.split("\n").map((line,i)=><span key={line}>{line}{i===0&&p.name.includes("\n")?<br/>:null}</span>)}</h3><p className="project-desc">{p.description}</p><div className="project-actions"><a className="text-link primary-link" href={p.live} target="_blank" rel="noreferrer">Open live app <ArrowUpRight size={15}/></a><a className="text-link" href={p.repo} target="_blank" rel="noreferrer">View Source <Github size={14}/></a></div></article>)}</div>
+
+    <div className="ticker" aria-label="Portfolio principles"><div className="ticker-track">BUILD WITH INTENTION <b>✳</b> STAY CURIOUS <b>✳</b> MAKE IT USEFUL <b>✳</b> BUILD WITH INTENTION <b>✳</b> STAY CURIOUS <b>✳</b> MAKE IT USEFUL <b>✳</b></div></div>
+
+    <section id="work" className="work section-wrap">
+      <div className="section-top"><span className="section-number">01 / SELECTED WORK</span><span className="section-aside">A FEW THINGS MADE ALONG THE WAY</span></div>
+      <div className="work-heading"><h2>Curiosity,<br/><em>made tangible.</em></h2><p>Small steps, real interfaces, and practical problems. Each project is a chance to learn by making.</p></div>
+      <div className="projects">{projects.map(p => <article className="project" key={p.n}>
+        <a className={"project-visual " + p.color} href={p.live} target="_blank" rel="noreferrer" aria-label={"Open " + p.name + " live application"}>
+          <div className="project-visual-grid"/><div className="project-orbit po-one"/><div className="project-orbit po-two"/><span className="project-glyph">{p.glyph}</span><span className="project-visual-label">{p.kind}</span><span className="project-open"><ArrowUpRight size={21}/></span>
+        </a>
+        <div className="project-details"><div><span className="project-number">{p.n} / PROJECT</span><h3>{p.name}</h3></div><p>{p.desc}</p></div>
+        <div className="project-footer"><div className="tags">{p.tech.map(t => <span key={t}>{t}</span>)}</div><div className="project-links"><a href={p.repo} target="_blank" rel="noreferrer">SOURCE <Github size={14}/></a><a href={p.live} target="_blank" rel="noreferrer">LIVE SITE <ArrowUpRight size={14}/></a></div></div>
+      </article>)}</div>
     </section>
-    <section id="about" className="about"><div className="about-inner wrap"><div className="about-aside"><span className="eyebrow">02 / A LITTLE ABOUT ME</span><div className="about-scribble">✳</div><span className="aside-note">STAY CURIOUS<br/>STAY BUILDING</span></div><div className="about-main"><h2>Good work starts<br/>with a <em>good question.</em></h2><p>I&apos;m Anuj — a developer and aspiring AI engineer who believes the best way to understand technology is to build with it. I&apos;m growing my skills one project, experiment, and curious question at a time.</p><p>This portfolio is a living snapshot of that journey. I care about clear interfaces, useful ideas, and technology that makes a real difference.</p><a className="text-link dark-link" href="#contact">A bit more about me <ArrowRight size={15}/></a></div></div></section>
-    <section className="skills wrap"><div className="skills-heading"><span className="eyebrow muted">03 / MY TOOLKIT</span><h2>Tools of the<br/><em>trade.</em></h2><p>A growing set of tools I use to turn ideas into working things.</p></div><div className="skill-list">{skills.map((s,i)=><div className="skill-row" key={s}><span className="skill-num">0{i+1}</span><span>{s}</span><ArrowUpRight size={16}/></div>)}</div></section>
-    <section id="contact" className="contact"><div className="contact-inner wrap"><div className="contact-top"><span className="eyebrow">04 / YOUR TURN</span><span className="contact-star">✳</span></div><h2>Have a good<br/><em>one in mind?</em></h2><p>Have a project, an opportunity, or just want to talk about tech? My inbox is open.</p><a className="contact-email" href="mailto:anujschandell@gmail.com">anujschandell@gmail.com <ArrowUpRight size={22}/></a><div className="socials"><a href="https://github.com/codex-anu" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a><a href="https://www.linkedin.com/in/anujschandel/" target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a><a href="https://www.instagram.com/anujschandel/" target="_blank" rel="noreferrer"><Instagram size={16}/> Instagram <ArrowUpRight size={13}/></a><a href="mailto:anujschandell@gmail.com"><Mail size={16}/> Email <ArrowUpRight size={13}/></a></div></div></section>
-    <footer className="footer wrap"><a href="#home" className="footer-mark">AC<span>®</span></a><div className="footer-center">Designed with curiosity<br/><span>© {new Date().getFullYear()} Anuj Chandel</span></div><a className="resume-link" href="/resume-placeholder.txt" download="Anuj-Chandel-Resume.txt">Resume <ArrowUpRight size={15}/></a></footer>
+
+    <section id="about" className="about">
+      <div className="section-wrap about-inner"><div className="section-top"><span className="section-number">02 / ABOUT</span><span className="section-aside">LEARNING IN PUBLIC, BUILDING AS I GO</span></div>
+        <div className="about-layout"><div className="about-mark" aria-hidden="true"><span>AC</span><i>✳</i><small>ALWAYS IN PROGRESS</small></div><div className="about-copy"><p className="micro-label">A DEVELOPER WITH QUESTIONS</p><h2>Good work begins<br/>with a <em>why.</em></h2><p>I&apos;m Anuj, a computer science student and aspiring AI engineer. I&apos;m interested in how software can make complicated things feel clear, useful, and human.</p><p>Right now, I&apos;m learning by shipping projects, exploring the web stack, and getting closer to the ideas behind AI.</p><div className="education"><span>EDUCATION</span><div><strong>B.Tech · Computer Science Engineering</strong><small>Arya College of Engineering &amp; Technology, Jaipur</small></div><ArrowUpRight size={16}/></div></div></div>
+      </div>
+    </section>
+
+    <section className="toolkit section-wrap"><div className="section-top"><span className="section-number">03 / TOOLKIT</span><span className="section-aside">TOOLS I&apos;M LEARNING AND USING</span></div><div className="toolkit-layout"><h2>Current<br/><em>coordinates.</em><span>Skills grow with every build.</span></h2><div className="skill-list">{skills.map((s, i) => <div className="skill-row" key={s}><span className="skill-index">0{i + 1}</span><span>{s}</span><span className="skill-symbol">↗</span></div>)}</div></div></section>
+
+    <section id="contact" className="contact"><div className="section-wrap"><div className="section-top"><span className="section-number">04 / CONTACT</span><span className="section-aside">GOOD THINGS START WITH A CONVERSATION</span></div><div className="contact-main"><div><p className="micro-label">OPEN TO IDEAS, COLLABORATION &amp; CONVERSATION</p><h2>What shall<br/><em>we make?</em></h2></div><a className="contact-arrow" href="mailto:anujschandell@gmail.com" aria-label="Email Anuj"><ArrowUpRight size={35}/></a></div><a className="email-link" href="mailto:anujschandell@gmail.com">anujschandell@gmail.com <ArrowUpRight size={20}/></a><div className="social-links"><a href="https://github.com/codex-anu" target="_blank" rel="noreferrer"><Github size={16}/> GITHUB <ArrowUpRight size={13}/></a><a href="https://www.linkedin.com/in/anujschandel/" target="_blank" rel="noreferrer"><Linkedin size={16}/> LINKEDIN <ArrowUpRight size={13}/></a><a href="https://www.instagram.com/anujschandel/" target="_blank" rel="noreferrer"><Instagram size={16}/> INSTAGRAM <ArrowUpRight size={13}/></a></div></div></section>
+    <footer className="footer section-wrap"><a className="brand" href="#home">AC<span>®</span></a><span>MADE WITH CURIOSITY<br/>© {new Date().getFullYear()} ANUJ CHANDEL</span><a href="#home">BACK TO TOP ↑</a></footer>
   </main>;
 }
