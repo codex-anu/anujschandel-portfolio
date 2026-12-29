@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Github, Instagram, Linkedin, Mail, Menu, Moon, Sun, X } from "lucide-react";
 
 const projects = [
-  { number: "01", name: "SRMS", category: "Education", type: "Student Result Management System", description: "A student results manager with a command-line backend and Django web interface for records, search, updates, grade summaries and report export.", color: "mint", mark: "SR", tags: ["Python", "Django"], live: "https://anujschandel.pythonanywhere.com/", repo: "https://github.com/codex-anu/SRMS" },
+  { number: "01", name: "SRMS", category: "Education", type: "Student Result Management System", description: "A student results manager with a command-line backend and Django web interface for records, search, updates, grade summaries and report export.", color: "mint", mark: "SR", tags: ["Python", "Django"], live: "https://srms-delta.vercel.app/", repo: "https://github.com/codex-anu/SRMS" },
   { number: "02", name: "Weather Web App", category: "Web application", type: "Weather dashboard", description: "A Flask weather dashboard with current conditions, a five-day forecast, hourly outlook, air-quality data and an interactive map.", color: "blue", mark: "☼", tags: ["Flask", "Open-Meteo"], live: "https://weatherhub.pythonanywhere.com/", repo: "https://github.com/codex-anu/Weather-Web-App" },
 ];
 const skills = ["Python", "JavaScript", "TypeScript", "React", "Next.js", "HTML & CSS", "Tailwind CSS", "Git & GitHub", "AI / ML · learning", "Problem solving"];
