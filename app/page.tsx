@@ -31,7 +31,7 @@ export default function Home() {
       <a className="nav-contact" href="#contact">LET&apos;S TALK <ArrowUpRight size={15}/></a>
     </header>
 
-    <section id="home" className="hero" onPointerMove={moveScene} style={{ "--px": pointer.x + "%", "--py": pointer.y + "%" } as React.CSSProperties}>
+    <section id="home" className="hero" onPointerMove={moveScene} style={{ "--px": pointer.x, "--py": pointer.y } as React.CSSProperties}>
       <div className="hero-grid" aria-hidden="true"/>
       <div className="hero-kicker"><span className="live-dot"/> PORTFOLIO / 2026 <span className="kicker-right">JAIPUR, INDIA <i>↗</i></span></div>
       <div className="hero-content">
